@@ -332,8 +332,6 @@ async function loadCampus() {
     });
 
     appState.destinations.sort((a, b) => a.name.localeCompare(b.name));
-    const buildingCount = document.getElementById("building-count");
-    if (buildingCount) buildingCount.textContent = appState.destinations.length;
     const destinationParam = new URLSearchParams(window.location.search).get("dest");
     if (destinationParam) {
       const deepLinkPlace = appState.destinations.find(
@@ -802,7 +800,7 @@ const translations = {
   en: {
     search: "Search campus",
     privacyTitle: "Use live location?",
-    privacyCopy: "Location is used only inside this browser for guidance. This app does not send or store your location. Routes are guidance, not for emergencies requiring ambulance services.",
+    privacyCopy: "When you start navigation, your browser sends your current location and destination to the public OpenStreetMap walking router to calculate a route. This app does not store your location. Routes are guidance, not for emergencies requiring ambulance services.",
     privacyAccept: "Allow when I start",
     start: "Start",
     stop: "Stop",
@@ -820,6 +818,7 @@ const translations = {
     destination: "ಗಮ್ಯಸ್ಥಾನ"
   }
 };
+translations.kn.privacyCopy = translations.en.privacyCopy;
 
 function applyLanguage() {
   const text = translations[appState.language];
@@ -882,24 +881,6 @@ document.addEventListener("keydown", (event) => {
     searchInput.focus();
   }
 });
-
-const quickNavigate = document.getElementById("quick-navigate");
-if (quickNavigate) {
-  quickNavigate.addEventListener("click", () => searchInput.focus());
-}
-const quickRoute = document.getElementById("quick-route");
-if (quickRoute) {
-  quickRoute.addEventListener("click", () => {
-    if (appState.selected) startNavigation();
-    else searchInput.focus();
-  });
-}
-const exploreButton = document.getElementById("explore-button");
-if (exploreButton) {
-  exploreButton.addEventListener("click", () => {
-    map.easeTo({ pitch: appState.is3D ? 60 : 0, bearing: -18, zoom: 17, duration: 900 });
-  });
-}
 
 map.on("load", loadCampus);
 map.on("error", (event) => {

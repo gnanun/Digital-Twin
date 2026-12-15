@@ -15,46 +15,14 @@
   </div>
 
   <main id="app" aria-label="Campus digital twin guide">
-    <header class="dashboard-header">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-        <div>
-          <strong>Digital Twin Campus</strong>
-          <small>Explore · Navigate · Experience</small>
-        </div>
-      </div>
-
+    <header class="mobile-header">
       <div class="header-search">
         <label for="destination-search" class="sr-only">Search campus destinations</label>
         <span class="search-icon" aria-hidden="true">⌕</span>
         <input id="destination-search" type="search" placeholder="Search buildings, departments..." autocomplete="off">
         <button id="clear-search" class="icon-button" type="button" aria-label="Clear search" hidden>×</button>
-        <kbd>Ctrl + K</kbd>
-      </div>
-
-      <div class="header-actions">
-        <button class="notification-button" type="button" aria-label="Notifications">
-          <span aria-hidden="true">♧</span><b>3</b>
-        </button>
       </div>
     </header>
-
-    <aside class="dashboard-sidebar" aria-label="Primary navigation">
-      <nav>
-        <button class="nav-item active" type="button"><span>⌂</span>Home</button>
-        <button class="nav-item" type="button"><span>⌑</span>Campus Map</button>
-        <button class="nav-item" type="button"><span>▦</span>Buildings</button>
-        <button class="nav-item" type="button"><span>⌁</span>Analytics</button>
-        <button class="nav-item" type="button"><span>□</span>Events</button>
-        <button class="nav-item" type="button"><span>⚙</span>Settings</button>
-      </nav>
-      <div class="sidebar-status">
-        <div class="weather"><strong>28°C</strong><small>Sunny · Tumakuru</small></div>
-        <div class="live-status"><i></i><span><strong>Live Campus</strong><small>All systems online</small></span></div>
-      </div>
-    </aside>
 
     <section class="campus-workspace" aria-label="Campus map workspace">
       <div id="map" aria-label="Interactive 3D campus map"></div>
@@ -86,26 +54,6 @@
 
       <section id="results" class="results" aria-label="Search results" hidden></section>
 
-      <aside class="overview-card" aria-label="Campus overview">
-        <h2>Campus Overview</h2>
-        <div class="overview-stats">
-          <span><strong id="building-count">—</strong><small>Buildings</small></span>
-          <span><strong>12K+</strong><small>Visitors</small></span>
-          <span><strong>650+</strong><small>Staff</small></span>
-        </div>
-        <div class="overview-chart" aria-hidden="true">
-          <i style="height:34%"></i><i style="height:54%"></i><i style="height:43%"></i><i style="height:69%"></i><i style="height:50%"></i><i style="height:78%"></i>
-        </div>
-      </aside>
-
-      <aside class="status-card" aria-label="Campus status">
-        <strong><i></i> Live Status</strong>
-        <span>Main Gate <b>Open</b></span>
-        <span>Campus Blocks <b>Normal</b></span>
-        <span>Labs <b>Online</b></span>
-        <span>Wi-Fi <b>Strong</b></span>
-      </aside>
-
       <section id="bottom-card" class="bottom-card" aria-live="polite">
         <div>
           <p class="eyebrow">Destination</p>
@@ -122,34 +70,9 @@
       <div id="error-banner" class="error-banner" role="alert" hidden></div>
     </section>
 
-    <section class="dashboard-footer" aria-label="Campus dashboard panels">
-      <article class="analytics-card">
-        <div class="panel-heading"><strong>Campus Analytics</strong><small>Live activity</small></div>
-        <div class="sparkline" aria-hidden="true">
-          <span style="height:30%"></span><span style="height:58%"></span><span style="height:44%"></span><span style="height:68%"></span><span style="height:52%"></span><span style="height:76%"></span><span style="height:62%"></span>
-        </div>
-      </article>
-      <article class="quick-card">
-        <div class="panel-heading"><strong>Quick Actions</strong></div>
-        <div class="quick-actions">
-          <button type="button" id="quick-navigate"><span>➤</span><small>Navigate</small></button>
-          <button type="button"><span>□</span><small>Events</small></button>
-          <button type="button" id="quick-route"><span>⌖</span><small>Plan Route</small></button>
-          <button type="button"><span>▦</span><small>Explore</small></button>
-        </div>
-      </article>
-      <article class="explore-card">
-        <div>
-          <strong>Explore Your<br>Campus Virtually</strong>
-          <small>A smarter, connected campus at your fingertips.</small>
-        </div>
-        <button type="button" id="explore-button" aria-label="Explore campus">▶</button>
-      </article>
-    </section>
-
     <section id="privacy-notice" class="privacy-notice" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
       <h2 id="privacy-title">Use live location?</h2>
-      <p id="privacy-copy">Location is used only inside this browser for guidance. This app does not send or store your location. Routes are guidance, not for emergencies requiring ambulance services.</p>
+      <p id="privacy-copy">When you start navigation, your browser sends your current location and destination to the public OpenStreetMap walking router to calculate a route. This app does not store your location. Routes are guidance, not for emergencies requiring ambulance services.</p>
       <button id="privacy-accept" type="button">Allow when I start</button>
     </section>
   </main>

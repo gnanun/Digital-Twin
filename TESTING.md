@@ -1,46 +1,40 @@
-# Test Checklist
+# Android Test Checklist
 
-## Map and controls
+Run on an Android device or emulator after building the `android/` app. Record only results that were actually observed.
 
-- [ ] Campus polygons load without blank screen
-- [ ] `road` and `col` polygons are not destinations
-- [ ] Buildings render at 12.8 m; park, field, hockey, basketball, and football areas remain flat
-- [ ] Search returns the expected KML names
-- [ ] All/category lists include colleges, hostels, food, parking, and other buildings
-- [ ] 3D/2D switch changes pitch
-- [ ] Satellite/street switch changes basemap
-- [ ] Recentre centers on selected destination or live location
+## Install and map
 
-## Location and routing
+- [ ] App installs and opens without a blank screen
+- [ ] Campus polygons and labels load from `Digital_Twin.kml`
+- [ ] `road` and `col` polygons are excluded from destinations
+- [ ] Buildings extrude; field, hockey, basketball, and football areas stay flat
+- [ ] Search and category filters find the expected KML places
+- [ ] 3D/2D and satellite/street controls work
+- [ ] Map gestures and recenter work
+- [ ] Configured closure lines display; missing emergency coordinates are reported
+- [ ] Parking status reflects `campus-config.json`
 
-- [ ] Permission prompt appears
-- [ ] Denied permission shows a usable message
-- [ ] Weak GPS shows an accuracy warning
-- [ ] Start shows live location and route
-- [ ] Route follows accessible walking paths
-- [ ] Movement more than about 25 m from the route triggers recalculation
-- [ ] Arrival triggers within/about 30 m
-- [ ] Stop clears navigation and route
-- [ ] No internet, no route, and timeout states do not blank the screen
+## Navigation
 
-## Digital twin data
+- [ ] Location consent appears before requesting Android location permission
+- [ ] Denied permission and disabled location services show usable messages
+- [ ] Weak GPS accuracy is reported
+- [ ] Start requests a walking route and displays distance, time, and an instruction
+- [ ] Configured closures are excluded where an alternative route is available
+- [ ] Off-route movement triggers recalculation; arrival stops navigation
+- [ ] Stop clears the route and location updates
+- [ ] Offline and routing-service failures leave the map usable
+- [ ] Voice guidance speaks; mute stops speech
 
-- [ ] Closure line appears red
-- [ ] Configured closure is represented in the routing alternatives check
-- [ ] Parking status is editable in `campus-config.json`
-- [ ] Missing coordinates are shown as unconfigured, never guessed
+## Language and privacy
 
-## Voice and language
+- [ ] English/Kannada switch updates category chips, search hint, start action, and guidance
+- [ ] Selected location and destination are disclosed as being sent to the public walking router
+- [ ] No location request is made before the user starts navigation
+- [ ] No location is saved by the app
 
-- [ ] English and Kannada UI switches
-- [ ] Voice speaks a turn or arrival
-- [ ] Mute cancels and prevents speech
-- [ ] Text turn instruction remains visible
+## Device record
 
-## Devices
-
-Record at least two phones and two browsers:
-
-| Device | OS | Browser | Screen size | Test date | Location permission | Route | Map | Notes |
-|---|---|---|---|---|---|---|---|---|
-| Untested | Untested | Untested | Untested | Untested | Untested | Untested | Untested | Untested |
+| Device | Android version | Screen size | Test date | Permission | Map | Route | Notes |
+|---|---|---|---|---|---|---|---|
+| Untested | Untested | Untested | Untested | Untested | Untested | Untested | Untested |

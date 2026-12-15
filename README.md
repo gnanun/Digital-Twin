@@ -1,29 +1,43 @@
-# 3D Digital Twin Campus Guide
+# Campus Digital Twin Guide
 
-This is a no-build-step, mobile-first MapLibre campus guide. It reads `Digital_Twin.kml` in the browser and does not send location or personal data to an application server.
+This project supports both:
 
-## Run on localhost
+- A mobile-first web app for desktop and mobile browsers (`index.html`, `styles.css`, `app.js`).
+- A separate native Android app in [`android/`](./android/) using Kotlin and MapLibre Native. The Android app does not use a WebView.
 
-Requires Python 3:
+Both apps use the same `Digital_Twin.kml` campus data and `campus-config.json` configuration.
+
+## Run in a web browser
+
+Requires Python 3. From the repository root:
 
 ```powershell
-cd C:\Users\ggnan\campus-guide
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/`. Browser geolocation is allowed on localhost. Use Chrome or Edge and open DevTools > Sensors to simulate location while developing.
+Open [http://localhost:8000/](http://localhost:8000/). The VS Code task **Start web preview** runs the same server.
 
-## GitHub Pages
+For browser geolocation, localhost is treated as a secure context. Map tiles, MapLibre, glyphs, and walking directions require an internet connection.
 
-1. Create a GitHub repository and upload the files from this folder.
-2. Enable **Settings > Pages > Deploy from a branch**.
-3. Choose the `main` branch and `/ (root)`.
-4. Open the HTTPS Pages URL after GitHub publishes it.
-5. Keep `Digital_Twin.kml`, `campus-config.json`, `index.html`, `styles.css`, and `app.js` at repository root.
+## Build and run the Android app
 
-MapLibre, satellite imagery, street tiles, font glyphs, and the public walking router require internet. GitHub Pages provides HTTPS, which is required for geolocation on hosted sites.
+Requirements:
 
-## Configuration
+- Android Studio with Android SDK Platform 35
+- JDK 17 or newer
+
+Open the `android/` directory in Android Studio, sync Gradle, connect an Android device or start an emulator, and run the `app` configuration. The VS Code tasks **Build Android APK** and **Install Android app on connected device** can also be used.
+
+The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. From PowerShell, the wrapper can build it with:
+
+```powershell
+cd android
+.\gradlew.bat :app:assembleDebug
+```
+
+The app requests location only when navigation starts. When calculating a route, it sends the current position and destination to the public walking router. The app does not store the location.
+
+## Configure campus data
 
 Edit `campus-config.json`:
 
@@ -31,37 +45,23 @@ Edit `campus-config.json`:
 {
   "mainGate": null,
   "emergencyEntrance": null,
-  "roadClosures": [
-    {
-      "name": "Example closure",
-      "coordinates": [[77.096, 13.376], [77.097, 13.376]]
-    }
-  ],
+  "roadClosures": [],
   "parking": {
-    "available": 12,
-    "capacity": 20
+    "available": null,
+    "capacity": null
   }
 }
 ```
 
-- Replace `null` with real `[longitude, latitude]` only after measurements are verified.
-- Closure `coordinates` are real `[longitude, latitude]` line segments along the closed road.
-- Parking `available` and `capacity` are manually editable in this prototype.
+- Enter only field-verified `[longitude, latitude]` coordinates.
+- Closure coordinates are line segments along a field-verified closed road.
+- Parking availability is manually editable in this prototype.
 - Do not invent coordinates or show a closure without field verification.
 
-## QR code
+## External services and limitations
 
-Open `qr.html` in a browser, enter the final GitHub Pages URL, and print the generated QR. Use a link such as:
+- MapLibre GL JS for the web app and MapLibre Native for Android
+- Esri World Imagery and OpenStreetMap tiles (attribution is shown in-app)
+- Public OSRM walking router at `https://routing.openstreetmap.de/`
 
-`https://YOUR-SITE.github.io/REPOSITORY/?dest=hospital`
-
-The `dest` parameter is matched against the exact KML place name, ignoring case.
-
-## External services
-
-- MapLibre GL JS: https://maplibre.org/
-- Esri World Imagery: Esri terms and attribution are shown in the map.
-- OpenStreetMap: https://www.openstreetmap.org/copyright
-- Public OSRM walking router: https://routing.openstreetmap.de/
-
-The public router is suitable for a demo or low-volume testing. It is not a guarantee for high concurrent visitor loads or guaranteed closure avoidance. For production scale, use a maintained hosted routing service or host the Valhalla/OSRM service and provide a verified walkable road graph.
+The public router is suitable for a demo or low-volume testing, not guaranteed availability or high concurrent traffic. Use a maintained hosted router or a verified, self-hosted walking graph for production.
