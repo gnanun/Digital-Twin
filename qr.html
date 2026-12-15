@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Guide QR Generator</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    body { max-width: 520px; margin: 40px auto; padding: 20px; font: 16px system-ui; }
+    input, button { width: 100%; min-height: 48px; margin-top: 8px; font: inherit; }
+    #qr { margin-top: 24px; display: grid; justify-content: center; }
+  </style>
+</head>
+<body>
+  <h1>Campus Guide QR</h1>
+  <label for="url">Hosted app URL</label>
+  <input id="url" type="url" placeholder="https://example.github.io/campus-guide/?dest=hospital">
+  <button id="make" type="button">Generate QR</button>
+  <div id="qr"></div>
+  <script>
+    document.getElementById("make").addEventListener("click", () => {
+      const value = document.getElementById("url").value.trim();
+      if (!value) return;
+      document.getElementById("qr").replaceChildren();
+      new QRCode(document.getElementById("qr"), {
+        text: value,
+        width: 256,
+        height: 256,
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    });
+  </script>
+</body>
+</html>

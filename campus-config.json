@@ -1,0 +1,9 @@
+{
+  "mainGate": null,
+  "emergencyEntrance": null,
+  "roadClosures": [],
+  "parking": {
+    "available": null,
+    "capacity": null
+  }
+}
